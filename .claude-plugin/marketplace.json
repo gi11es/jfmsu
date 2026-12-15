@@ -6,7 +6,7 @@
     {
       "name": "jfmsu",
       "description": "Always-on architecture standards: scalable, enterprise-grade, future-proof systems by default",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "source": "./",
       "author": { "name": "gi11es" }
     }

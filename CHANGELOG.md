@@ -3,6 +3,14 @@
 All notable changes to this project follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - 2026-12-15
+
+### Changed
+- **Opt-in invocation.** JFMSU now runs only when you summon it (`/jfmsu`, or by naming it).
+  It no longer activates automatically on every task.
+- The `SessionStart` hook now registers the command instead of forcing the doctrine on.
+- First activation opens with the engagement banner.
+
 ## [2.0.1] - 2026-12-15
 
 ### Fixed
