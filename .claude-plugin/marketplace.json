@@ -1,0 +1,14 @@
+{
+  "name": "jfmsu",
+  "description": "Marketplace for the JFMSU architecture uplift plugin",
+  "owner": { "name": "gi11es" },
+  "plugins": [
+    {
+      "name": "jfmsu",
+      "description": "Always-on architecture standards: scalable, enterprise-grade, future-proof systems by default",
+      "version": "2.0.1",
+      "source": "./",
+      "author": { "name": "gi11es" }
+    }
+  ]
+}

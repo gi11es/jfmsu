@@ -1,0 +1,10 @@
+{
+  "name": "jfmsu",
+  "displayName": "JFMSU",
+  "description": "Just-in-time Framework for Modern Software Uplift: always-on architecture standards",
+  "version": "2.0.1",
+  "homepage": "https://github.com/gi11es/jfmsu",
+  "repository": "https://github.com/gi11es/jfmsu",
+  "license": "MIT",
+  "skills": "./skills/"
+}

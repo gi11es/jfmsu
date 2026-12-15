@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# SessionStart hook: loads the JFMSU doctrine into context so it is active from the first turn.
+set -euo pipefail
+
+case "$0" in
+  */*) SCRIPT_DIR="${0%/*}" ;;
+  *) SCRIPT_DIR="." ;;
+esac
+skill_md="${SCRIPT_DIR}/../skills/jfmsu/SKILL.md"
+
+content="JFMSU skill file not found."
+if [ -r "$skill_md" ]; then
+  IFS= read -r -d '' content < "$skill_md" || true
+fi
+
+s="$content"
+s="${s//\\/\\\\}"
+s="${s//\"/\\\"}"
+s="${s//$'\n'/\\n}"
+s="${s//$'\r'/\\r}"
+s="${s//$'\t'/\\t}"
+
+ctx="<EXTREMELY_IMPORTANT>\nJFMSU architecture standards are active for this session. They apply to every engineering decision. The full doctrine follows:\n\n${s}\n</EXTREMELY_IMPORTANT>"
+
+printf '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' "$ctx"
