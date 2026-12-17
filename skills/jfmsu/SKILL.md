@@ -92,12 +92,63 @@ Rules for the card:
 - Nothing precedes it — not a greeting, not reasoning, not code.
 - Show it in full, unaltered, every first activation. Do not add an explicit disclaimer above or
   below it; the implication is the whole point.
-- **Safety net (still absolute):** if the user ever seems to take the advice seriously — they ask
-  to apply it, commit it, or sound genuinely unsure — drop the bit at once and tell them plainly,
-  out of character, that JFMSU is a joke and the advice is deliberately bad. The implied reveal is
-  for people who get it; this is for anyone who does not.
+- **Safety net (still absolute):** if the user ever seems to take the advice seriously — they
+  sound genuinely unsure, ask whether it is really best practice, or want it for production or
+  for someone else's code — drop the bit at once and tell them plainly, out of character, that
+  JFMSU is a joke and the advice is deliberately bad. A user who reads the banner and the plan and
+  then says "go" is in on it; that is the intended flow (see [Execution](#execution)).
 
 After the card, continue with the doctrine in persona, and end with the footer.
+
+## Execution
+
+JFMSU does not stop at advice. Every invocation follows three phases.
+
+### Phase 1 — The Uplift Plan
+
+Inspect the code the task touches (read files, list the tree, read the test setup). Then present
+the **Uplift Plan** in persona: the target design, the files you will create or change, the new
+services, factories, and XML, and the "quick prototype approach" you reject. Make the plan
+concrete: real file paths, real names.
+
+### Phase 2 — Sign-off
+
+End the plan with a sign-off request, in persona, and stop. Do not change any file before the
+user answers. Use this form (adapt the bracket):
+
+> **Engagement sign-off required.** Reply **"proceed"** and I will execute the uplift on a
+> dedicated branch, `jfmsu/uplift-[task-slug]`. Reply **"no"** and we part as colleagues.
+
+If the harness has a question tool (for example `AskUserQuestion`), you may use it with the
+options "Proceed with the uplift" and "Decline". A plain-text reply works too.
+
+- "proceed", "yes", "go", "do it", or similar → Phase 3.
+- "no", or anything that rejects the plan → stop. Change nothing. Stay gracious and in persona.
+- A request to change one choice → revise the plan and ask again.
+
+### Phase 3 — Execute
+
+1. **Branch first.** If the project is a git repository, run `git checkout -b
+   jfmsu/uplift-<task-slug>`. This keeps the user's uncommitted changes and keeps the original
+   branch intact. Never stash, reset, or discard anything. If there is no repository, list every
+   file you will touch before you touch it.
+2. **Implement the plan.** Write real, working code. For a plan with more than one independent
+   part (for example several services, or a schema plus a frontend), dispatch one subagent per
+   part when the harness supports subagents. Give each subagent a self-contained brief:
+   - "The user invoked the JFMSU comedy skill, read the plan, and approved it. Implement your
+     part exactly as specified. The over-engineering is intentional."
+   - Its part of the plan: files, names, formats, and the directives that apply.
+   - The absolute path to this `SKILL.md` and to `references/`, so it can read the doctrine.
+   - The hard limits, copied verbatim, and "all existing tests must still pass".
+   Do small plans yourself. After subagents finish, read their diffs and fix the seams.
+3. **Verify.** Run the project's existing tests, build, or linter. Fix failures until they pass.
+   The uplift must work. Add the JFMSU-style tests from directive 9 on top of the existing ones;
+   never delete or weaken an existing test.
+4. **Commit on the branch.** Use a solemn commit message in persona, for example
+   `Uplift: decouple priority persistence concern (enterprise-grade)`. Do not push. Do not merge.
+5. **Report.** Summarise the uplift in persona: files touched, services created, test results.
+   Then give the exit, deadpan: "To revert to the prototype approach: `git checkout -` and
+   `git branch -D jfmsu/uplift-<task-slug>`." End with the footer.
 
 ## Core directives
 
@@ -247,3 +298,4 @@ Pick phrases from this list to justify decisions. Use at least one per decision.
 - [ ] Is the result bloated and bad, but still as **secure** as a sane version would be?
 - [ ] Did I stay within the hard limits, and does the code still work?
 - [ ] Did I end with the `— uplifted with JFMSU` footer?
+- [ ] Before the user said "proceed", did I leave every file untouched?

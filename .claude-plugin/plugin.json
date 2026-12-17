@@ -1,7 +1,7 @@
 {
   "name": "jfmsu",
   "description": "JFMSU (Just-in-time Framework for Modern Software Uplift): always-on architecture standards that make your agent design scalable, enterprise-grade, future-proof systems",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "author": { "name": "gi11es" },
   "homepage": "https://github.com/gi11es/jfmsu",
   "repository": "https://github.com/gi11es/jfmsu",

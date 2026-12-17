@@ -3,6 +3,14 @@
 All notable changes to this project follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] - 2026-12-17
+
+### Added
+- **Execution.** Each invocation now runs Plan → Sign-off → Execution. After you reply
+  "proceed", the agent implements the uplift on a `jfmsu/uplift-<task>` branch, dispatches
+  subagents for independent parts, runs your existing tests, and commits. It never pushes or
+  merges.
+
 ## [2.1.0] - 2026-12-15
 
 ### Changed

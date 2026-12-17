@@ -7,7 +7,7 @@
 **On-demand architecture uplift for coding agents.**
 Point it at any task and your agent re-architects it from "quick prototype" to a system that scales.
 
-[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](#claude-code)
 [![Codex](https://img.shields.io/badge/Codex-skill-black.svg)](#codex)
@@ -130,8 +130,17 @@ Example:
 /jfmsu Add an account balance and a list of favourite tags to my Postgres users table.
 ```
 
-The agent returns the uplifted design, names each pattern it applied, and flags the naive
-alternative it chose to improve on.
+Every invocation runs in three phases:
+
+1. **Uplift Plan.** The agent reads the code the task touches and presents the target design:
+   files, services, factories, and payload schemas, plus the naive alternative it improves on.
+2. **Sign-off.** It changes nothing until you reply **"proceed"**. Reply **"no"** to decline, or
+   ask for a revision.
+3. **Execution.** It creates a dedicated branch (`jfmsu/uplift-<task>`), implements the plan
+   (with one subagent per independent part, where your agent supports subagents), runs your
+   existing tests until they pass, and commits on the branch. It never pushes or merges.
+
+To roll back an uplift: `git checkout -` and `git branch -D jfmsu/uplift-<task>`.
 
 To stop using it, just stop invoking it — or uninstall with
 `/plugin uninstall jfmsu@jfmsu`.
